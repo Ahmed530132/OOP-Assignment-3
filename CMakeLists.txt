@@ -7,4 +7,4 @@ add_executable(Assignment_3 main.cpp
         XO-Windows.cpp
         XO_Game.cpp
         Infinity_TicTacToe.cpp
-        Numerical_TicTacToe.cpp)
+        numerical_tictoe.cpp)
