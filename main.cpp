@@ -2,6 +2,8 @@
 #include "XO_Game.h"
 #include "numerical_tictoe.h"
 #include "Infinity_TicTacToe.h"
+#include "Word_TicTacToe.h"
+#include "FiveByFive_TicTacToe.h"
 #include <iostream>
 #include <limits>
 #include <memory>
@@ -32,6 +34,40 @@ void play_infinity_tictactoe() {
     game.run();
 }
 
+void play_word_tictactoe() {
+    auto ui = make_shared<WordConsoleUI>();
+    auto board = make_shared<WordBoard>();
+    if (!board->get_dictionary_error().empty()) {
+        ui->display_message(board->get_dictionary_error());
+        return;
+    }
+
+    try {
+        auto players = ui->setup_players();
+        bgf::GameEngine<char> game(board, players, ui);
+        game.run();
+    } catch (const WordConsoleUI::InputClosed&) {
+        ui->display_message("Input closed. Ending Word Tic-Tac-Toe.");
+        return;
+    }
+
+    if (!board->get_winning_word().empty()) {
+        ui->display_message("Word formed: " + board->get_winning_word());
+    }
+}
+
+void play_five_by_five_tictactoe() {
+    auto ui = make_shared<FiveByFiveConsoleUI>();
+    auto board = make_shared<FiveByFiveBoard>();
+    try {
+        auto players = ui->setup_players();
+        bgf::GameEngine<char> game(board, players, ui);
+        game.run();
+    } catch (const FiveByFiveConsoleUI::InputClosed&) {
+        ui->display_message("Input closed. Ending 5x5 Tic-Tac-Toe.");
+    }
+}
+
 int main() {
     while (true) {
         cout << "\n====================================\n"
@@ -40,6 +76,8 @@ int main() {
              << "1. Classic X-O (3x3)\n"
              << "2. Numerical Tic-Tac-Toe\n"
              << "3. Infinity Tic-Tac-Toe\n"
+             << "4. Word Tic-Tac-Toe\n"
+             << "5. 5x5 Tic-Tac-Toe\n"
              << "0. Exit\n"
              << "Choose a game: ";
 
@@ -56,6 +94,14 @@ int main() {
         case 1: play_xo(); break;
         case 2: play_numerical_tictactoe(); break;
         case 3: play_infinity_tictactoe(); break;
+        case 4:
+            play_word_tictactoe();
+            if (!cin) return 0;
+            break;
+        case 5:
+            play_five_by_five_tictactoe();
+            if (!cin) return 0;
+            break;
         default: cout << "Invalid choice. Try again.\n"; break;
         }
     }
