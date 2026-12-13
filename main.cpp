@@ -4,9 +4,13 @@
 #include "Infinity_TicTacToe.h"
 #include "Word_TicTacToe.h"
 #include "FiveByFive_TicTacToe.h"
+#include "Pyramid_Game.h"
+#include "4x4_Game.h"
+#include "Memory_Game.h"
 #include <iostream>
 #include <limits>
 #include <memory>
+#include <stdexcept>
 
 using namespace std;
 
@@ -68,6 +72,33 @@ void play_five_by_five_tictactoe() {
     }
 }
 
+void play_pyramid() {
+    auto ui = make_shared<PyramidConsoleUI>();
+    auto board = make_shared<PyramidBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
+void play_memory() {
+    auto ui = make_shared<MemoryConsoleUI>();
+    auto board = make_shared<MemoryBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
+void play_FourByFour() {
+    auto ui = make_shared<FourByFourConsoleUI>();
+    auto board = make_shared<FourByFourBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
 int main() {
     while (true) {
         cout << "\n====================================\n"
@@ -78,6 +109,9 @@ int main() {
              << "3. Infinity Tic-Tac-Toe\n"
              << "4. Word Tic-Tac-Toe\n"
              << "5. 5x5 Tic-Tac-Toe\n"
+             << "6. Pyramid Tic-Tac-Toe\n"
+             << "7. Memory Tic-Tac-Toe\n"
+             << "8. 4x4 Tic-Tac-Toe\n"
              << "0. Exit\n"
              << "Choose a game: ";
 
@@ -102,6 +136,9 @@ int main() {
             play_five_by_five_tictactoe();
             if (!cin) return 0;
             break;
+        case 6: play_pyramid(); break;
+        case 7: play_memory(); break;
+        case 8: play_FourByFour(); break;
         default: cout << "Invalid choice. Try again.\n"; break;
         }
     }
