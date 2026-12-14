@@ -18,6 +18,8 @@ add_executable(Assignment_3
     FourInRow_Game.cpp
         Obstacles_Game.cpp
     Ultimate_Game.cpp
+        Diamond_Game.cpp
+        Misere_Game.cpp
 )
 if(WIN32)
     target_link_libraries(Assignment_3 PRIVATE gdi32 user32)
