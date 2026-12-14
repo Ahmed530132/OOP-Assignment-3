@@ -1,4 +1,5 @@
 #include "Infinity_TicTacToe.h"
+#include "SmartAI.h"
 #include <iostream>
 #include <limits>
 
@@ -76,13 +77,14 @@ std::array<std::shared_ptr<bgf::Player<char>>, 2> InfinityConsoleUI::setup_playe
     auto make_player = [this](const std::string& label, char symbol) -> std::shared_ptr<bgf::Player<char>> {
         std::string name = prompt_player_name(label);
         int choice = 1;
-        std::cout << "Choose " << label << " type:\n1. Human\n2. Random Computer\n> ";
-        while (!(std::cin >> choice) || choice < 1 || choice > 2) {
+        std::cout << "Choose " << label << " type:\n1. Human\n2. Random Computer\n3. Smart AI\n> ";
+        while (!(std::cin >> choice) || choice < 1 || choice > 3) {
             std::cin.clear();
             std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-            std::cout << "Invalid choice. Enter 1 or 2: ";
+            std::cout << "Invalid choice. Enter 1, 2 or 3: ";
         }
         if (choice == 2) return std::make_shared<bgf::RandomPlayer<char>>(name, symbol);
+        if (choice == 3) return std::make_shared<TacticalAIPlayer<char>>(name, symbol);
         return std::make_shared<bgf::Player<char>>(name, symbol, bgf::PlayerType::HUMAN);
     };
     return { make_player("Player X", 'X'), make_player("Player O", 'O') };

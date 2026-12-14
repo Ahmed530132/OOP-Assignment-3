@@ -1,4 +1,5 @@
 #include "numerical_tictoe.h"
+#include "SmartAI.h"
 #include <algorithm>
 #include <iostream>
 #include <limits>
@@ -99,13 +100,14 @@ std::array<std::shared_ptr<bgf::Player<int>>, 2> NumericalConsoleUI::setup_playe
     auto make_player = [this](const std::string& label, int id) -> std::shared_ptr<bgf::Player<int>> {
         std::string name = prompt_player_name(label);
         int choice = 1;
-        std::cout << "Choose " << label << " type:\n1. Human\n2. Random Computer\n> ";
-        while (!(std::cin >> choice) || choice < 1 || choice > 2) {
+        std::cout << "Choose " << label << " type:\n1. Human\n2. Random Computer\n3. Smart AI\n> ";
+        while (!(std::cin >> choice) || choice < 1 || choice > 3) {
             std::cin.clear();
             std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-            std::cout << "Invalid choice. Enter 1 or 2: ";
+            std::cout << "Invalid choice. Enter 1, 2 or 3: ";
         }
         if (choice == 2) return std::make_shared<NumericalRandomPlayer>(name, id);
+        if (choice == 3) return std::make_shared<TacticalAIPlayer<int>>(name, id);
         return std::make_shared<bgf::Player<int>>(name, id, bgf::PlayerType::HUMAN);
     };
     return { make_player("Player 1 (odd numbers)", 1), make_player("Player 2 (even numbers)", 2) };
